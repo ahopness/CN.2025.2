@@ -27,7 +27,6 @@ def exemplo_metodo_direto():
     residuo = np.linalg.norm(A @ x - b)
     print(f"\nResíduo: {residuo:.2e}")
 
-
 def exemplo_metodo_indireto():
     print("\n")
     print("Método Indireto: Gauss-Seidel")
@@ -60,7 +59,6 @@ def exemplo_metodo_indireto():
     
     residuo = np.linalg.norm(A @ x - b)
     print(f"Resíduo: {residuo:.2e}")
-
 
 if __name__ == "__main__":
     exemplo_metodo_direto()

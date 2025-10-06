@@ -18,7 +18,6 @@ def gauss_seidel(A, b, x0, precision, max_iter=1000):
     x = x0.copy()
     x_new = np.zeros(n)
     
-
     def _eh_diagonalmente_dominante(A):
         n = A.shape[0]
         for i in range(n):
@@ -30,14 +29,14 @@ def gauss_seidel(A, b, x0, precision, max_iter=1000):
     if not _eh_diagonalmente_dominante(A):
         print("Aviso: matriz não é diagonalmente dominante. Convergência não garantida.")
     
-    for iteration in range(max_iter):
+    for i in range(max_iter):
         for i in range(n):
             sum1 = np.dot(A[i, :i], x_new[:i])
             sum2 = np.dot(A[i, i+1:], x[i+1:])
             x_new[i] = (b[i] - sum1 - sum2) / A[i, i]
         
         if np.linalg.norm(x_new - x, ord=np.inf) < precision:
-            return x_new, iteration + 1
+            return x_new, i + 1
         
         x = x_new.copy()
     
