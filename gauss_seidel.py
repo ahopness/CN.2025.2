@@ -27,7 +27,7 @@ def gauss_seidel(A, b, x0, precision, max_iter=1000):
                 return False
         return True
     if not _eh_diagonalmente_dominante(A):
-        print("Aviso: matriz não é diagonalmente dominante. Convergência não garantida.")
+        print("AVISO: matriz não é diagonalmente dominante. Convergência não garantida.")
     
     for i in range(max_iter):
         for i in range(n):
@@ -40,5 +40,5 @@ def gauss_seidel(A, b, x0, precision, max_iter=1000):
         
         x = x_new.copy()
     
-    print(f"Aviso: número máximo de iterações ({max_iter}) atingido")
+    print(f"AVISO: número máximo de iterações ({max_iter}) atingido")
     return x_new, max_iter

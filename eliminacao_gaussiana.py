@@ -18,9 +18,6 @@ def eliminacao_gaussiana(A, b):
         if max_idx != k:
             Ab[[k, max_idx]] = Ab[[max_idx, k]]
         
-        if abs(Ab[k, k]) < 1e-10:
-            raise ValueError("Sistema não possui solução única")
-        
         for i in range(k + 1, n):
             factor = Ab[i, k] / Ab[k, k]
             Ab[i, k:] -= factor * Ab[k, k:]
